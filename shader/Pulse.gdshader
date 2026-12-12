@@ -13,6 +13,6 @@ void fragment() {
 		COLOR.a = 0.0;
 	} else{
 
-	    COLOR = texture(TEXTURE, uv);
+		COLOR = texture(TEXTURE, uv);
 	}
 }

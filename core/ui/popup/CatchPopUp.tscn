@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://cd4mtm0l83mc1"]
+[gd_scene format=3 uid="uid://cd4mtm0l83mc1"]
 
 [ext_resource type="Script" uid="uid://ckuw40hhwf25f" path="res://core/ui/popup/CatchPopUp.gd" id="1_rumn7"]
 [ext_resource type="Shader" uid="uid://olkg0epia5nt" path="res://shader/Aura.gdshader" id="2_5gyau"]
@@ -31,11 +31,11 @@ shader_parameter/zoom_speed = 2.00000009174012
 shader_parameter/zoom_min = 0.75000003236512
 shader_parameter/zoom_max = 1.0
 
-[node name="CatchPopUp" type="CanvasLayer"]
+[node name="CatchPopUp" type="CanvasLayer" unique_id=309674254]
 layer = 2
 script = ExtResource("1_rumn7")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=398647934]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -46,31 +46,31 @@ theme_override_constants/margin_top = 100
 theme_override_constants/margin_right = 200
 theme_override_constants/margin_bottom = 100
 
-[node name="Panel" type="Panel" parent="MarginContainer"]
+[node name="Panel" type="Panel" parent="MarginContainer" unique_id=496760568]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=152589163]
 layout_mode = 2
 theme_override_constants/margin_left = 50
 theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 50
 theme_override_constants/margin_bottom = 50
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer" unique_id=625470329]
 layout_mode = 2
 theme_override_constants/separation = 40
 
-[node name="Title" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer"]
+[node name="Title" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=94038531]
 layout_mode = 2
 text = "You Catch The Fish !"
 horizontal_alignment = 1
 
-[node name="Control" type="Control" parent="MarginContainer/MarginContainer/VBoxContainer"]
+[node name="Control" type="Control" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=945832993]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 50.0
 
-[node name="ColorRect" type="ColorRect" parent="MarginContainer/MarginContainer/VBoxContainer/Control"]
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/MarginContainer/VBoxContainer/Control" unique_id=1190578883]
 material = SubResource("ShaderMaterial_djt8a")
 custom_minimum_size = Vector2(400, 200)
 layout_mode = 1
@@ -86,7 +86,7 @@ offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Fish" type="TextureRect" parent="MarginContainer/MarginContainer/VBoxContainer/Control"]
+[node name="Fish" type="TextureRect" parent="MarginContainer/MarginContainer/VBoxContainer/Control" unique_id=537184368]
 material = SubResource("ShaderMaterial_23fys")
 clip_contents = true
 layout_mode = 1
@@ -105,12 +105,12 @@ scale = Vector2(3, 3)
 size_flags_vertical = 3
 stretch_mode = 2
 
-[node name="Desc" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer"]
+[node name="Desc" type="Label" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1794179357]
 layout_mode = 2
 size_flags_vertical = 10
 text = "It's a xxx."
 
-[node name="Button" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer"]
+[node name="Button" type="Button" parent="MarginContainer/MarginContainer/VBoxContainer" unique_id=1502118334]
 layout_mode = 2
 size_flags_vertical = 8
 text = "Return To Map"

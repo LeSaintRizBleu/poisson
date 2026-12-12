@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://fk271q3ipmlq"]
+[gd_scene format=3 uid="uid://fk271q3ipmlq"]
 
 [ext_resource type="Script" uid="uid://crjuf73muprck" path="res://core/visitor/Visitor.gd" id="1_20b30"]
 [ext_resource type="Texture2D" uid="uid://cu4odkhm6obxt" path="res://assets/visitors/visitor.png" id="2_20b30"]
@@ -66,17 +66,15 @@ _data = {
 &"move": SubResource("Animation_20b30")
 }
 
-[node name="Visitor" type="CharacterBody2D"]
+[node name="Visitor" type="CharacterBody2D" unique_id=1062441481]
 script = ExtResource("1_20b30")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=757071507]
 texture = ExtResource("2_20b30")
 
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=2047586997]
 simplify_path = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_oy378")
-}
-autoplay = "move"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2019783806]
+libraries/ = SubResource("AnimationLibrary_oy378")
+autoplay = &"move"

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="FishInfo" format=3 uid="uid://cmmc420ckbd21"]
 
 [ext_resource type="Script" uid="uid://c6xuvyeaaxd0g" path="res://core/resources/FishInfo.gd" id="1_bpsw6"]
-[ext_resource type="Texture2D" uid="uid://oaxuvcq37bti" path="res://assets/fishes/blotched_picarel.png" id="2_n1wfx"]
+[ext_resource type="Texture2D" uid="uid://cxo477760fkqb" path="res://assets/fishes/blotched_picarel.png" id="2_n1wfx"]
 
 [resource]
 script = ExtResource("1_bpsw6")

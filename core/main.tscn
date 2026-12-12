@@ -1,11 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://b68txebnw7hsc"]
+[gd_scene format=3 uid="uid://b68txebnw7hsc"]
 
 [ext_resource type="PackedScene" uid="uid://dqx33048x87lx" path="res://core/visualisation/Visualisation.tscn" id="1_xiose"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=173739433]
 
-[node name="Aquarium" parent="." instance=ExtResource("1_xiose")]
-fishes_in = {
-"test1": 2,
-"test2": 10
-}
+[node name="Aquarium" parent="." unique_id=492554898 instance=ExtResource("1_xiose")]

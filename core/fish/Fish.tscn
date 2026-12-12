@@ -2,7 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://chipsfptj1ey" path="res://shader/Swim.gdshader" id="1_2oipv"]
 [ext_resource type="Script" uid="uid://cne21kobsj06" path="res://core/fish/Fish.gd" id="1_5pn0k"]
-[ext_resource type="Texture2D" uid="uid://0mhexsxnjivi" path="res://assets/fishes/redbanded_seabream.png" id="3_5pn0k"]
+[ext_resource type="Texture2D" uid="uid://ct6o5a5f5quve" path="res://assets/fishes/redbanded_seabream.png" id="3_5pn0k"]
 
 [sub_resource type="Gradient" id="Gradient_5pn0k"]
 colors = PackedColorArray(1, 1, 1, 0.588235, 1, 1, 1, 0)

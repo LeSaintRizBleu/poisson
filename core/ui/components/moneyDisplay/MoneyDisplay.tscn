@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://vw28hqimg17m"]
+[gd_scene format=3 uid="uid://vw28hqimg17m"]
 
 [ext_resource type="Script" uid="uid://daqedh3nxyqr" path="res://core/ui/components/moneyDisplay/MoneyDisplay.gd" id="1_41iry"]
 
-[node name="MoneyDisplay" type="Label"]
+[node name="MoneyDisplay" type="Label" unique_id=712257575]
 offset_right = 41.0
 offset_bottom = 23.0
 text = "420 $"

@@ -1,11 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://cohiqpmocmlal"]
+[gd_scene format=3 uid="uid://cohiqpmocmlal"]
 
 [ext_resource type="Script" uid="uid://dnn746snwr08b" path="res://core/map/Map.gd" id="1_ss7mx"]
 
-[node name="Map" type="CanvasLayer"]
+[node name="Map" type="CanvasLayer" unique_id=1657124068]
 script = ExtResource("1_ss7mx")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1819977597]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -16,42 +16,42 @@ theme_override_constants/margin_top = 25
 theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = 25
 
-[node name="Inventory" type="Button" parent="MarginContainer"]
+[node name="Inventory" type="Button" parent="MarginContainer" unique_id=1494897205]
 custom_minimum_size = Vector2(150, 75)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 text = "Inventory"
 
-[node name="Aquarium" type="Button" parent="MarginContainer"]
+[node name="Aquarium" type="Button" parent="MarginContainer" unique_id=787291326]
 custom_minimum_size = Vector2(150, 75)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Aquarium"
 
-[node name="Fishing" type="Button" parent="MarginContainer"]
+[node name="Fishing" type="Button" parent="MarginContainer" unique_id=1780298383]
 custom_minimum_size = Vector2(150, 75)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "Fishing"
 
-[node name="Upgrade" type="Button" parent="MarginContainer"]
+[node name="Upgrade" type="Button" parent="MarginContainer" unique_id=259624777]
 custom_minimum_size = Vector2(150, 75)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 text = "Upgrade"
 
-[node name="Treasure" type="Button" parent="MarginContainer"]
+[node name="Treasure" type="Button" parent="MarginContainer" unique_id=1089034708]
 custom_minimum_size = Vector2(150, 75)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
 text = "Treasure"
 
-[node name="Boat" type="Button" parent="MarginContainer"]
+[node name="Boat" type="Button" parent="MarginContainer" unique_id=1316098042]
 custom_minimum_size = Vector2(150, 75)
 layout_mode = 2
 size_flags_horizontal = 8

@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://cqt3d2a2exd2f"]
+[gd_scene format=3 uid="uid://cqt3d2a2exd2f"]
 
 [ext_resource type="Script" uid="uid://bg3lfbc87nwi1" path="res://addons/yard/editor_only/ui_scenes/components/scan_ruleset_editor/scan_ruleset_editor.gd" id="1_2j2pv"]
 [ext_resource type="Script" uid="uid://b4hvdt62s4fy8" path="res://addons/yard/editor_only/ui_scenes/components/scan_ruleset_editor/scan_tab_inputs/scan_inputs_tab_container.gd" id="2_moyid"]
@@ -11,6 +11,10 @@ content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
 bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="DPITexture" id="DPITexture_hsgjr"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#ff5d5d\" d=\"M2 1v8.586l1.293-1.293a1 1 0 0 1 1.414 0L7 10.587l2.293-2.293a1 1 0 0 1 1.414 0L13 10.586l1-1V6H9V1H2zm8 0v4h4zm-6 9.414-2 2V15h12v-2.586l-.293.293a1 1 0 0 1-1.414 0L10 10.414l-2.293 2.293a1 1 0 0 1-1.414 0L4 10.414z\"/></svg>
+"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nldj0"]
 content_margin_left = 4.0
@@ -47,7 +51,7 @@ expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 2.0
 
-[node name="ScanRulesetEditor" type="HBoxContainer"]
+[node name="ScanRulesetEditor" type="HBoxContainer" unique_id=299876203]
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 66.0
@@ -55,55 +59,57 @@ grow_horizontal = 2
 theme_override_constants/separation = 12
 script = ExtResource("1_2j2pv")
 
-[node name="RulesetPropertiesGridContainer" type="GridContainer" parent="."]
+[node name="RulesetPropertiesGridContainer" type="GridContainer" parent="." unique_id=1714629702]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 12
 columns = 2
 
-[node name="ClassRestrictionsLabel" type="Label" parent="RulesetPropertiesGridContainer"]
+[node name="ClassRestrictionsLabel" type="Label" parent="RulesetPropertiesGridContainer" unique_id=736971020]
 layout_mode = 2
 tooltip_text = "Only resources of this class (or subclasses) will be accepted."
 mouse_filter = 1
 text = "Class Restriction:"
 
-[node name="ClassRestrictionsTabContainer" type="TabContainer" parent="RulesetPropertiesGridContainer"]
+[node name="ClassRestrictionsTabContainer" type="TabContainer" parent="RulesetPropertiesGridContainer" unique_id=307531662]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_cl5ex")
 current_tab = 0
 tabs_visible = false
+tab_0/icon = SubResource("DPITexture_hsgjr")
 script = ExtResource("2_moyid")
 tab_display_title = "Class"
 scan_tab_input_scene = ExtResource("3_cl5ex")
 
-[node name="ScanDirectoryLabel" type="Label" parent="RulesetPropertiesGridContainer"]
+[node name="ScanDirectoryLabel" type="Label" parent="RulesetPropertiesGridContainer" unique_id=51688269]
 layout_mode = 2
 tooltip_text = "Directory to watch for matching resource files."
 mouse_filter = 1
 text = "Scan Directory:"
 
-[node name="ScanDirectoriesTabContainer" type="TabContainer" parent="RulesetPropertiesGridContainer"]
+[node name="ScanDirectoriesTabContainer" type="TabContainer" parent="RulesetPropertiesGridContainer" unique_id=1609903459]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_cl5ex")
 current_tab = 0
 tabs_visible = false
+tab_0/icon = SubResource("DPITexture_hsgjr")
 script = ExtResource("2_moyid")
 tab_display_title = "Dir"
 scan_tab_input_scene = ExtResource("4_uf0vx")
 
-[node name="RecursiveScanLabel" type="Label" parent="RulesetPropertiesGridContainer"]
+[node name="RecursiveScanLabel" type="Label" parent="RulesetPropertiesGridContainer" unique_id=563418508]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Also scan subdirectories."
 mouse_filter = 1
 text = "Recursive:"
 
-[node name="RecursiveScanCheckBox" type="CheckBox" parent="RulesetPropertiesGridContainer"]
+[node name="RecursiveScanCheckBox" type="CheckBox" parent="RulesetPropertiesGridContainer" unique_id=1176441819]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -114,39 +120,39 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_nldj0")
 theme_override_styles/focus = SubResource("StyleBoxFlat_okdmp")
 text = "On"
 
-[node name="AllowedFileExtensionsLabel" type="Label" parent="RulesetPropertiesGridContainer"]
+[node name="AllowedFileExtensionsLabel" type="Label" parent="RulesetPropertiesGridContainer" unique_id=665482309]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Restrict scan to these file extensions. Separate with commas."
 mouse_filter = 1
 text = "File Extensions:"
 
-[node name="AllowedFileExtensionsLineEdit" type="LineEdit" parent="RulesetPropertiesGridContainer"]
+[node name="AllowedFileExtensionsLineEdit" type="LineEdit" parent="RulesetPropertiesGridContainer" unique_id=1282714862]
 unique_name_in_owner = true
 layout_mode = 2
 placeholder_text = "e.g. `.tres, .res`"
 
-[node name="ScanRegexIncludeLabel" type="Label" parent="RulesetPropertiesGridContainer"]
+[node name="ScanRegexIncludeLabel" type="Label" parent="RulesetPropertiesGridContainer" unique_id=1299840015]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Only paths matching this pattern will be scanned. Applied to the relative path from the scan directory."
 mouse_filter = 1
 text = "RegEx Include:"
 
-[node name="ScanRegexIncludeLineEdit" type="LineEdit" parent="RulesetPropertiesGridContainer"]
+[node name="ScanRegexIncludeLineEdit" type="LineEdit" parent="RulesetPropertiesGridContainer" unique_id=1446458031]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "e.g. `\\.tres$|\\.res$`"
 
-[node name="ScanRegexExcludeLabel" type="Label" parent="RulesetPropertiesGridContainer"]
+[node name="ScanRegexExcludeLabel" type="Label" parent="RulesetPropertiesGridContainer" unique_id=726395868]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Paths matching this pattern will be skipped. Applied to the relative path from the scan directory."
 mouse_filter = 1
 text = "RegEx Exclude:"
 
-[node name="ScanRegexExcludeLineEdit" type="LineEdit" parent="RulesetPropertiesGridContainer"]
+[node name="ScanRegexExcludeLineEdit" type="LineEdit" parent="RulesetPropertiesGridContainer" unique_id=1907963186]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
