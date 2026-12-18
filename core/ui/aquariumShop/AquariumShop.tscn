@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dk0g0embymee0" path="res://core/ui/aquariumShop/AquariumShop.gd" id="1_sxa4d"]
 [ext_resource type="PackedScene" uid="uid://b8alhie5cr31h" path="res://core/ui/aquariumShop/AquariumShopButton.tscn" id="2_oittu"]
-[ext_resource type="Resource" uid="uid://f4j0gg3hdbmk" path="res://resources/aquariumTypes/small.tres" id="3_kboxf"]
-[ext_resource type="Resource" uid="uid://dc5vrluvnx13o" path="res://resources/aquariumTypes/medium.tres" id="4_1a85c"]
-[ext_resource type="Resource" uid="uid://d0mgtfyv55m3g" path="res://resources/aquariumTypes/big.tres" id="5_h342i"]
+[ext_resource type="Resource" uid="uid://f4j0gg3hdbmk" path="res://resources/structures/small.tres" id="3_kboxf"]
+[ext_resource type="Resource" uid="uid://dc5vrluvnx13o" path="res://resources/structures/medium.tres" id="4_1a85c"]
+[ext_resource type="Resource" uid="uid://d0mgtfyv55m3g" path="res://resources/structures/big.tres" id="5_h342i"]
 [ext_resource type="Resource" uid="uid://budujmiedigua" path="res://resources/structures/wall.tres" id="7_1a85c"]
 
 [node name="AquariumShop" type="Control" unique_id=1904309624]

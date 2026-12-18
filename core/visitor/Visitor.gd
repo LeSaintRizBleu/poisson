@@ -20,7 +20,7 @@ func _ready() -> void:
 func set_new_target() -> void:
 	if targets.is_empty():
 		return
-	var random_target: Tank = targets.pick_random()
+	var random_target: Node2D = targets.pick_random()
 	nav_agent.target_position = random_target.global_position
 
 func _physics_process(_delta: float) -> void:

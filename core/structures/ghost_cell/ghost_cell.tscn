@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://chtnwo1x683re"]
+
+[ext_resource type="Script" uid="uid://cu0jy27mhic5s" path="res://core/structures/ghost_cell/ghost_cell.gd" id="1_cell"]
+[ext_resource type="Shader" uid="uid://cg8nkue06p537" path="res://shader/TankGhost.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ghost"]
+resource_local_to_scene = true
+shader = ExtResource("2_shader")
+shader_parameter/outline_width = 3.0
+shader_parameter/outline_color = Vector4(1, 1, 1, 1)
+shader_parameter/target_color = Vector4(0, 1, 0, 0.5)
+shader_parameter/darken_factor = 0.5
+shader_parameter/hatch_density = 10.0
+shader_parameter/hatch_speed = 1.0
+shader_parameter/hatch_width = 0.5
+
+[node name="GhostCell" type="Node2D" unique_id=130188101]
+script = ExtResource("1_cell")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=810837666]
+material = SubResource("ShaderMaterial_ghost")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1919589089]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1108122164]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

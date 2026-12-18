@@ -1,10 +1,17 @@
 [gd_resource type="Resource" script_class="Structure" format=3 uid="uid://budujmiedigua"]
 
-[ext_resource type="Script" uid="uid://cehvx8e7xj4b3" path="res://core/resources/Structure.gd" id="1_vnw3u"]
+[ext_resource type="Script" uid="uid://cehvx8e7xj4b3" path="res://core/resources/Structure.gd" id="1_struct"]
+[ext_resource type="Script" path="res://core/resources/placement/line_placement.gd" id="2_place"]
+
+[sub_resource type="Resource" id="Resource_place"]
+script = ExtResource("2_place")
 
 [resource]
-script = ExtResource("1_vnw3u")
+script = ExtResource("1_struct")
 id = "wall"
 name = "Wall"
 price = 5
+color = Color(0.57218724, 0.30874634, 1.92523e-07, 1)
+size_in_cells = Vector2i(1, 1)
+placement = SubResource("Resource_place")
 metadata/_custom_type_script = "uid://cehvx8e7xj4b3"

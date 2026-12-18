@@ -30,8 +30,6 @@ texture = ExtResource("3_0bkc1")
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1492341150]
 navigation_polygon = SubResource("NavigationPolygon_elt1y")
 
-[node name="Aquariums" type="Node2D" parent="NavigationRegion2D" unique_id=370748198]
-
 [node name="Visitors" type="Node2D" parent="NavigationRegion2D" unique_id=1412797848]
 
 [node name="Structures" type="Node2D" parent="NavigationRegion2D" unique_id=973808162]

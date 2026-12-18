@@ -3,7 +3,6 @@ extends Node
 const SAVE_FILE_PATH: String = "user://saveFile.save"
 var data: Dictionary = {
 	"inventory": {},
-	"aquariums": {},
 	"structures": {},
 	"money": 0
 }
@@ -12,6 +11,7 @@ signal update_gold
 
 func _ready() -> void:
 	load_data()
+	migrate_aquariums()
 	clear()
 
 func str_to_id(string: String) -> String:
@@ -19,27 +19,12 @@ func str_to_id(string: String) -> String:
 
 
 
-func get_aquariums() -> Dictionary:
-	var aquariums: Dictionary = data["aquariums"]
-	return aquariums.duplicate(true)
-
-func add_aquirium(pos: Vector2, type: String) -> String:
-	var aquariums: Dictionary = data["aquariums"]
-	var aquarium_id: String = "aquarium_%s" % aquariums.size()
-	aquariums[aquarium_id] = {
-		"x": pos.x,
-		"y": pos.y,
-		"fishes": {},
-		"type": type
-	}
-	return aquarium_id
-
 func remove_aquirium(id: String) -> void:
-	var aquariums: Dictionary = data["aquariums"]
+	var aquariums: Dictionary = data["structures"]
 	if not aquariums.has(id):
 		print("Aquarium ID not found: " + id)
 		return
-	data["aquariums"][id] = {}
+	data["structures"][id] = {}
 
 
 func get_structures() -> Dictionary:
@@ -66,19 +51,22 @@ func remove_structure(id: String) -> void:
 
 
 func add_fish_to_aquarium(id: String, fish: String) -> void:
-	var aquariums: Dictionary = data["aquariums"]
+	var aquariums: Dictionary = data["structures"]
 	if not aquariums.has(id):
 		print("Aquarium ID not found: " + id)
 		return
-	var fishes: Dictionary = data["aquariums"][id]["fishes"]
+	var aquarium: Dictionary = aquariums[id]
+	if not aquarium.has("fishes"):
+		aquarium["fishes"] = {}
+	var fishes: Dictionary = aquarium["fishes"]
 	fishes[str_to_id(fish)] = fishes.get(str_to_id(fish), 0) + 1
 
 func remove_fish_from_aquarium(id: String, fish: String) -> void:
-	var aquariums: Dictionary = data["aquariums"]
+	var aquariums: Dictionary = data["structures"]
 	if not aquariums.has(id):
 		print("Aquarium ID not found: " + id)
 		return
-	var fishes: Dictionary = data["aquariums"][id]["fishes"]
+	var fishes: Dictionary = data["structures"][id]["fishes"]
 	if not fishes.has(str_to_id(fish)):
 		print("Fish not found: " + str_to_id(fish))
 		return
@@ -87,15 +75,18 @@ func remove_fish_from_aquarium(id: String, fish: String) -> void:
 		fishes.erase(str_to_id(fish))
 
 func get_fishes_in_aquarium(id: String) -> Dictionary:
-	var aquariums: Dictionary = data["aquariums"]
+	var aquariums: Dictionary = data["structures"]
 	var aquarium: Dictionary = aquariums.get(id, {})
 	var fishes: Dictionary = aquarium.get("fishes", {})
 	return fishes.duplicate(true)
 
 func get_aquarium(id: String) -> Dictionary:
-	var aquariums: Dictionary = data["aquariums"]
+	var aquariums: Dictionary = data["structures"]
 	var aquarium: Dictionary = aquariums.get(id, {})
-	return aquarium.duplicate(true)
+	aquarium = aquarium.duplicate(true)
+	if not aquarium.has("fishes"):
+		aquarium["fishes"] = {}
+	return aquarium
 
 
 func get_inventory() -> Dictionary:
@@ -137,20 +128,22 @@ func save_data() -> void:
 		print("Error saving data")
 
 func clear() -> void:
-	clear_aquarium()
 	clear_structure()
-	
-func clear_aquarium() -> void:
-	var current_id: int = 0
-	var new_aquariums: Dictionary
+
+func migrate_aquariums() -> void:
+	if not data.has("aquariums"):
+		return
+	var structures: Dictionary = data["structures"]
 	var aquariums: Dictionary = data["aquariums"]
 	for aquarium: Dictionary in aquariums.values():
-		if aquarium != {}:
-			var aquarium_id: String = "aquarium_%s" % current_id
-			new_aquariums[aquarium_id] = aquarium 
-			current_id += 1
-	data["aquariums"] = new_aquariums
-	
+		if aquarium.is_empty():
+			continue
+		var index: int = structures.size()
+		while structures.has("structure_%s" % index):
+			index += 1
+		structures["structure_%s" % index] = aquarium
+	data.erase("aquariums")
+
 func clear_structure() -> void:
 	var current_id: int = 0
 	var new_structures: Dictionary

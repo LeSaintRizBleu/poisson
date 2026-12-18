@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://core/structures/structure_ghost/structure_ghost.gd" id="1_ghost"]
+
+[node name="StructureGhost" type="Node2D"]
+script = ExtResource("1_ghost")
